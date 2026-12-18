@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TeamController;
+use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\FixtureController;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,3 +19,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/teams',[TeamController::class,'listTeams']) ->name('teams.index');
+Route::get('/players',[PlayerController::class,'listPlayers']) ->name('players.index');
+Route::get('/fixtures',[FixtureController::class,'listFixtures']) ->name('fixtures.index');
