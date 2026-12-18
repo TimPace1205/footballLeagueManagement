@@ -9,7 +9,7 @@ class TeamController extends Controller
 {
     public function listTeams(){
         $teams = Team::all();
-        return view('teams.index',compact('teams'));
+        return view('teams',compact('teams'));
     }
     
 }

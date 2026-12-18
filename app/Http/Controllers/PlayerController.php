@@ -10,7 +10,7 @@ class PlayerController extends Controller
 {
     public function listPlayers(){
         $players = Player::all();
-        return view('players.index',compact('players'));
+        return view('players',compact('players'));
     }
     
 }
