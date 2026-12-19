@@ -4,11 +4,29 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Fixture;
+use App\Models\Team;
 
 class FixtureController extends Controller
 {
     public function listFixtures(){
         $fixtures = Fixture::all();
-        return view('fixtures',compact('fixtures'));
+        $teams = Team::all();
+        return view('fixtures',compact('fixtures','teams'));
     }
+
+    public function addFixture(Request $request){
+
+    $request->validate([
+        'home_team_id' => 'required|exists:teams,id',
+        'away_team_id' => 'required|exists:teams,id|different:home_team_id',
+        'match_date' => 'required|date',
+        'venue' => 'required',
+        'home_goals' => 'nullable|required_with:away_goals|integer|min:0',
+        'away_goals' => 'nullable|required_with:home_goals|integer|min:0',
+    ]);
+
+    Fixture::create($request->all());
+
+    return redirect()->route('fixtures.index')->with('message', 'Fixture added');
+}
 }
