@@ -25,3 +25,4 @@ Route::get('/players',[PlayerController::class,'listPlayers']) ->name('players.i
 Route::get('/fixtures',[FixtureController::class,'listFixtures']) ->name('fixtures.index');
 
 Route::post('/teams',[TeamController::class,'addTeam'])->name('teams.add');
+Route::post('/players',[PlayerController::class,'addPlayer'])->name('players.add');
