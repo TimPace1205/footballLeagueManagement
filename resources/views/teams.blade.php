@@ -3,6 +3,33 @@
 @section('content')
 
     <h1>Teams</h1>
+    
+    <h2>Add Team</h2>
+
+    <form action="{{ route('teams.add') }}" method="POST">
+        @csrf
+
+        <label>Team Name:</label>
+        <input type="text" name="name" value="{{ old('name') }}">
+
+        @error('name')
+            <p>{{ $message }}</p>
+        @enderror
+
+        <label>Coach Name:</label>
+        <input type="text" name="coach_name" value="{{ old('coach_name') }}">
+
+        @error('coach_name')
+            <p>{{ $message }}</p>
+        @enderror
+
+        <button type="submit">Add Team</button>
+    </form>
+
+    @if ($message = session('message'))
+        <p>{{ $message }}</p>
+    @endif
+        
 
     <table>
         <tr>
