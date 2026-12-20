@@ -83,6 +83,7 @@
             <th>Venue</th>
             <th>Home Goals</th>
             <th>Away Goals</th>
+            <th>Actions</th>
         </tr>
 
         @foreach($fixtures as $fixture)
@@ -93,6 +94,7 @@
                 <td>{{$fixture->venue}}</td>
                 <td>{{$fixture->home_goals}}</td>
                 <td>{{$fixture->away_goals}}</td>
+                <td><a href="{{ route('fixtures.edit', $fixture->id) }}">Edit</a></td>
             </tr>
         @endforeach
 

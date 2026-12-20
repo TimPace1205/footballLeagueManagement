@@ -29,4 +29,28 @@ class FixtureController extends Controller
 
     return redirect()->route('fixtures.index')->with('message', 'Fixture added');
 }
+    public function editFixture($id){
+        $fixture = Fixture::findOrFail($id);
+        $teams = Team::all();
+
+        return view('editFixture', compact('fixture', 'teams'));
+    }
+
+    public function updateFixture($id, Request $request){
+
+        $request->validate([
+            'home_team_id' => 'required|exists:teams,id',
+            'away_team_id' => 'required|exists:teams,id|different:home_team_id',
+            'match_date' => 'required|date',
+            'venue' => 'required',
+            'home_goals' => 'nullable|required_with:away_goals|integer|min:0',
+            'away_goals' => 'nullable|required_with:home_goals|integer|min:0',
+        ]);
+
+        $fixture = Fixture::findOrFail($id);
+        $fixture->update($request->all());
+
+        return redirect()->route('fixtures.index')
+            ->with('message', 'Fixture updated successfully!');
+    }
 }

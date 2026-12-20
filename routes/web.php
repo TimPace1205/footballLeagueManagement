@@ -35,3 +35,7 @@ Route::put('/teams/{id}', [TeamController::class, 'updateTeam'])->name('teams.up
 Route::get('/players/{id}/edit', [PlayerController::class, 'editPlayer'])->name('players.edit');
 
 Route::put('/players/{id}', [PlayerController::class, 'updatePlayer'])->name('players.update');
+
+Route::get('/fixtures/{id}/edit', [FixtureController::class, 'editFixture'])->name('fixtures.edit');
+
+Route::put('/fixtures/{id}', [FixtureController::class, 'updateFixture'])->name('fixtures.update');
