@@ -35,12 +35,14 @@
         <tr>
             <th>Team Name</th>
             <th>Coach Name</th>
+            <th>Actions</th>
         </tr>
 
         @foreach($teams as $team)
             <tr>
                 <td>{{$team->name}}</td>
                 <td>{{$team->coach_name}}</td>
+                <td><a href="{{ route('teams.edit', $team->id) }}">Edit</a></td>
             </tr>
         @endforeach
 

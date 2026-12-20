@@ -27,3 +27,7 @@ Route::get('/fixtures',[FixtureController::class,'listFixtures']) ->name('fixtur
 Route::post('/teams',[TeamController::class,'addTeam'])->name('teams.add');
 Route::post('/players',[PlayerController::class,'addPlayer'])->name('players.add');
 Route::post('/fixtures',[FixtureController::class,'addFixture'])->name('fixtures.add');
+
+Route::get('/teams/{id}/edit', [TeamController::class, 'editTeam'])->name('teams.edit');
+
+Route::put('/teams/{id}', [TeamController::class, 'updateTeam'])->name('teams.update');

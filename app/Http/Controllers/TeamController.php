@@ -14,14 +14,34 @@ class TeamController extends Controller
 
     public function addTeam(Request $request){
 
-    $request->validate([
-        'name' => 'required',
-        'coach_name' => 'required',
-    ]);
+        $request->validate([
+            'name' => 'required',
+            'coach_name' => 'required',
+        ]);
 
-        Team::create($request->all());
+            Team::create($request->all());
+
+            return redirect()->route('teams.index')
+                ->with('message','Team added.');
+    }    
+
+    public function editTeam($id){
+        $team = Team::findOrFail($id);
+
+        return view('editTeam', compact('team'));
+    }
+
+    public function updateTeam($id, Request $request){
+
+        $request->validate([
+            'name' => 'required',
+            'coach_name' => 'required',
+        ]);
+
+        $team = Team::findOrFail($id);
+        $team->update($request->all());
 
         return redirect()->route('teams.index')
-            ->with('message','Team added.');
-    }    
+            ->with('message', 'Team updated.');
+    }
 }
