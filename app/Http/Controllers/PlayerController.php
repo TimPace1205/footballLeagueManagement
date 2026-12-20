@@ -30,5 +30,30 @@ class PlayerController extends Controller
         return redirect()->route('players.index')->with('message','Player added');
 
     }
+
+    public function editPlayer($id){
+        $player = Player::findOrFail($id);
+        $teams = Team::all();
+
+        return view('editPlayer', compact('player', 'teams'));
+    }
+
+    public function updatePlayer($id, Request $request){
+
+        $request->validate([
+            'team_id' => 'required|exists:teams,id',
+            'first_name' => 'required',
+            'last_name' => 'required',
+            'date_of_birth' => 'required|date',
+            'position' => 'required',
+            'shirt_number' => 'required|integer|min:1|max:99',
+        ]);
+
+        $player = Player::findOrFail($id);
+        $player->update($request->all());
+
+        return redirect()->route('players.index')
+            ->with('message', 'Player updated');
+    }
     
 }

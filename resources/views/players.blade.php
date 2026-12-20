@@ -74,6 +74,7 @@
             <th>Date of Birth</th>
             <th>Position</th>
             <th>Shirt Number</th>
+            <th>Actions</th>
         </tr>
 
         @foreach($players as $player)
@@ -84,6 +85,7 @@
                 <td>{{$player->date_of_birth }}</td>
                 <td>{{$player->position }}</td>
                 <td>{{$player->shirt_number }}</td>
+                <td><a href="{{ route('players.edit', $player->id) }}">Edit</a></td>
             </tr>
         @endforeach
 
