@@ -55,5 +55,13 @@ class PlayerController extends Controller
         return redirect()->route('players.index')
             ->with('message', 'Player updated');
     }
+
+    public function deletePlayer($id){
+        $player = Player::findOrFail($id);
+        $player->delete();
+
+        return redirect()->route('players.index')
+            ->with('message', 'Player deleted');
+    }
     
 }

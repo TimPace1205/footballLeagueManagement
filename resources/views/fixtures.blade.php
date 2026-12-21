@@ -94,10 +94,16 @@
                 <td>{{$fixture->venue}}</td>
                 <td>{{$fixture->home_goals}}</td>
                 <td>{{$fixture->away_goals}}</td>
-                <td><a href="{{ route('fixtures.edit', $fixture->id) }}">Edit</a></td>
+                <td><a href="{{ route('fixtures.edit', $fixture->id) }}">Edit</a>
+                    <a href="{{ route('fixtures.delete', $fixture->id) }}" class="btn-delete">Delete</a></td>
             </tr>
         @endforeach
 
     </table>
+
+    <form id="form-delete" method="POST" style="display: none">
+            @csrf
+            @method('DELETE')
+    </form>
 
 @endsection

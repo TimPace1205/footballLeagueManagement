@@ -42,10 +42,16 @@
             <tr>
                 <td>{{$team->name}}</td>
                 <td>{{$team->coach_name}}</td>
-                <td><a href="{{ route('teams.edit', $team->id) }}">Edit</a></td>
+                <td><a href="{{ route('teams.edit', $team->id) }}">Edit</a>
+                    <a href="{{ route('teams.delete', $team->id) }}" class="btn-delete">Delete</a>
+                </td>
             </tr>
         @endforeach
 
     </table>
+        <form   id="form-delete" method="POST" style="display: none">
+                @csrf
+                @method('DELETE')
+        </form>
 
 @endsection

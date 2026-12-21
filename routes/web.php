@@ -39,3 +39,9 @@ Route::put('/players/{id}', [PlayerController::class, 'updatePlayer'])->name('pl
 Route::get('/fixtures/{id}/edit', [FixtureController::class, 'editFixture'])->name('fixtures.edit');
 
 Route::put('/fixtures/{id}', [FixtureController::class, 'updateFixture'])->name('fixtures.update');
+
+Route::delete('/teams/{id}', [TeamController::class, 'deleteTeam'])->name('teams.delete');
+
+Route::delete('/players/{id}', [PlayerController::class, 'deletePlayer'])->name('players.delete');
+
+Route::delete('/fixtures/{id}', [FixtureController::class, 'deleteFixture'])->name('fixtures.delete');

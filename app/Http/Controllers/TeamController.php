@@ -44,4 +44,13 @@ class TeamController extends Controller
         return redirect()->route('teams.index')
             ->with('message', 'Team updated.');
     }
+
+    public function deleteTeam($id){
+
+        $team = Team::findOrFail($id);
+        $team->delete();
+
+        return redirect()->route('teams.index')
+            ->with('message', 'Team deleted');
+    }
 }

@@ -51,6 +51,14 @@ class FixtureController extends Controller
         $fixture->update($request->all());
 
         return redirect()->route('fixtures.index')
-            ->with('message', 'Fixture updated successfully!');
+            ->with('message', 'Fixture updated');
+    }
+
+    public function deleteFixture($id){
+        $fixture = Fixture::findOrFail($id);
+        $fixture->delete();
+
+        return redirect()->route('fixtures.index')
+            ->with('message', 'Fixture deleted');
     }
 }

@@ -85,10 +85,15 @@
                 <td>{{$player->date_of_birth }}</td>
                 <td>{{$player->position }}</td>
                 <td>{{$player->shirt_number }}</td>
-                <td><a href="{{ route('players.edit', $player->id) }}">Edit</a></td>
+                <td><a href="{{ route('players.edit', $player->id) }}">Edit</a>
+                    <a href="{{ route('players.delete', $player->id) }}" class="btn-delete">Delete</a></td>
             </tr>
         @endforeach
 
     </table>
+    <form id="form-delete" method="POST" style="display: none">
+            @csrf
+            @method('DELETE')
+    </form>
 
 @endsection
