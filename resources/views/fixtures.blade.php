@@ -74,6 +74,36 @@
 @if ($message = session('message'))
     <p>{{ $message }}</p>
 @endif
+    <h2>Filter and Sort Fixtures</h2>
+
+    <form action="{{ route('fixtures.index') }}" method="GET">
+
+        <label>Team:</label>
+        <select name="team_id">
+            <option value="">All Teams</option>
+
+            @foreach($teams as $team)
+                <option value="{{ $team->id }}"
+                    {{ $team->id == request('team_id') ? 'selected' : '' }}>
+                    {{ $team->name }}
+                </option>
+            @endforeach
+        </select>
+
+        <label>Sort by Date:</label>
+        <select name="sort">
+            <option value="asc">Oldest First</option>
+            <option value="desc"
+                {{ request('sort') == 'desc' ? 'selected' : '' }}>
+                Newest First
+            </option>
+        </select>
+
+        <button type="submit">Apply</button>
+
+        <a href="{{ route('fixtures.index') }}">Reset</a>
+
+    </form>
 
     <table>
         <tr>

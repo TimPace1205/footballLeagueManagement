@@ -7,9 +7,16 @@ use App\Models\Team;
 
 class TeamController extends Controller
 {
-    public function listTeams(){
-        $teams = Team::all();
-        return view('teams',compact('teams'));
+    public function listTeams(Request $request){
+
+        if($request->sort == 'desc'){
+            $sort = 'desc';
+        }else{
+            $sort = 'asc';
+        }
+        $teams = Team::orderBy('name', $sort)->get();
+
+        return view('teams', compact('teams'));
     }
 
     public function addTeam(Request $request){

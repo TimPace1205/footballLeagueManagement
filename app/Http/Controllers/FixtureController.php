@@ -8,12 +8,23 @@ use App\Models\Team;
 
 class FixtureController extends Controller
 {
-    public function listFixtures(){
-        $fixtures = Fixture::all();
+    public function listFixtures(Request $request){
         $teams = Team::all();
-        return view('fixtures',compact('fixtures','teams'));
-    }
+        if($request->sort == 'desc'){
+            $sort = 'desc';
+        }else{
+            $sort = 'asc';
+        }
 
+        if($request->team_id != ''){
+            $fixtures = Fixture::where('home_team_id', $request->team_id)
+                ->orWhere('away_team_id', $request->team_id)
+                ->orderBy('match_date', $sort)->get();
+        }else{
+            $fixtures = Fixture::orderBy('match_date', $sort)->get();
+        }
+        return view('fixtures', compact('fixtures', 'teams'));
+    }
     public function addFixture(Request $request){
 
     $request->validate([

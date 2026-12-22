@@ -29,6 +29,21 @@
     @if ($message = session('message'))
         <p>{{ $message }}</p>
     @endif
+
+    <form action="{{ route('teams.index') }}" method="GET">
+
+        <label>Sort by Team Name:</label>
+        <select name="sort">
+            <option value="asc">A-Z</option>
+            <option value="desc"
+                {{ request('sort') == 'desc' ? 'selected' : '' }}>Z-A</option>
+        </select>
+
+        <button type="submit">Apply</button>
+
+        <a href="{{ route('teams.index') }}">Reset</a>
+
+    </form>
         
 
     <table>

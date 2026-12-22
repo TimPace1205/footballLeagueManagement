@@ -9,11 +9,24 @@ use App\Models\Team;
 
 class PlayerController extends Controller
 {
-    public function listPlayers(){
-        $players = Player::all();
-        $teams = Team::all();
-        return view('players',compact('players','teams'));
+    public function listPlayers(Request $request){
+
+    $teams = Team::all();
+    if($request->sort == 'desc'){
+        $sort = 'desc';
+    }else{
+        $sort = 'asc';
     }
+
+    if($request->team_id != ''){
+        $players = Player::where('team_id', $request->team_id)
+            ->orderBy('last_name', $sort)->get();
+    }else{
+        $players = Player::orderBy('last_name', $sort)->get();
+    }
+
+    return view('players', compact('players', 'teams'));
+}
 
     public function addPlayer(Request $request){
         $request->validate([
