@@ -16,9 +16,7 @@ use App\Http\Controllers\FixtureController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [TeamController::class, 'leagueTable'])->name('home');
 
 Route::get('/teams',[TeamController::class,'listTeams']) ->name('teams.index');
 Route::get('/players',[PlayerController::class,'listPlayers']) ->name('players.index');
@@ -45,3 +43,4 @@ Route::delete('/teams/{id}', [TeamController::class, 'deleteTeam'])->name('teams
 Route::delete('/players/{id}', [PlayerController::class, 'deletePlayer'])->name('players.delete');
 
 Route::delete('/fixtures/{id}', [FixtureController::class, 'deleteFixture'])->name('fixtures.delete');
+
