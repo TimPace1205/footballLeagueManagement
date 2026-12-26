@@ -1,0 +1,47 @@
+body {
+    background-color: #f4f4f4;
+    color: #222222;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 6px;
+    border: 1px solid #dddddd;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.form-control {
+    max-width: 500px;
+}
+
+.table {
+    margin-top: 20px;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+}
+
+.page-links a {
+    color: #222222;
+    margin-right: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.page-links a:hover {
+    text-decoration: underline;
+}

@@ -6,7 +6,7 @@
 
     <h2>League Table</h2>
 
-    <table>
+    <table class="table table-striped table-hover">
         <tr>
             <th>Position</th>
             <th>Team</th>
